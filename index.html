@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Giáng sinh an lành 🎄</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1740">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#4a2433;--soft:#8a5a6c;--card:#fff8fb;--red:#ff5d7a;--green:#3fae82;--gold:#ffd25e}
+*{box-sizing:border-box}
+html{background:#1b1740;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{min-height:100vh;min-height:100dvh;display:flex;justify-content:center;overflow-x:hidden;text-align:center;color:#fff;
+font-family:"Quicksand","Nunito","Segoe UI",system-ui,sans-serif;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+radial-gradient(ellipse at 15% 8%,#7b5cff66,transparent 55%),radial-gradient(ellipse at 95% 28%,#ff7fb255,transparent 50%),
+linear-gradient(180deg,#1b1740 0%,#3b2a6b 45%,#c5578f 85%,#ff9fb5 100%)}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.moon{position:fixed;top:calc(env(safe-area-inset-top,0px) + 70px);left:9%;width:50px;height:50px;border-radius:50%;background:#fff6d6;box-shadow:0 0 34px 10px #fff3b855,inset -9px -5px 0 #f1dd9a;z-index:0}
+.hill{position:fixed;border-radius:50% 50% 0 0;z-index:0}
+.h1{left:-35%;width:95%;height:150px;bottom:-30px;background:#dfeaff}
+.h2{left:15%;width:110%;height:125px;bottom:-40px;background:#fff}
+.sh{position:fixed;width:110px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff,transparent);opacity:0;z-index:0;animation:sh 8s linear infinite}
+.sh.b{top:9%;left:42%;animation-delay:4s}
+.sh.a{top:14%;left:78%}
+@keyframes sh{0%{opacity:0;transform:translate(0,0) rotate(-35deg)}3%{opacity:1}11%{opacity:0;transform:translate(-260px,185px) rotate(-35deg)}100%{opacity:0}}
+#garland{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:56px;z-index:3;pointer-events:none}
+#garland svg{position:absolute;inset:0;width:100%;height:100%}
+#garland i{position:absolute;width:11px;height:15px;margin-left:-5px;border-radius:50% 50% 55% 55%;animation:tw 1.6s ease-in-out infinite}
+main{position:relative;z-index:2;width:100%;max-width:430px;padding:64px 16px 44px;margin:auto}
+h1{font-family:"Pacifico","Segoe Script",cursive;font-weight:400;font-size:clamp(30px,9vw,42px);margin:6px 0;line-height:1.25;text-shadow:0 0 18px #ff9fb5aa}
+p{margin:6px 0;line-height:1.65}
+.hint{color:#ffe3ec;font-size:15px}
+#gift{background:none;border:0;cursor:pointer;padding:0;margin-top:8px;animation:bob 1.7s ease-in-out infinite;filter:drop-shadow(0 0 22px #ff9fb577)}
+#gift svg{width:min(62vw,230px);height:auto;overflow:visible}
+#lid{transition:transform .8s cubic-bezier(.3,1.6,.5,1),opacity .7s}
+.lift #gift{animation:none}
+.lift #lid{transform:translateY(-130px) rotate(-18deg);opacity:0}
+@keyframes bob{50%{transform:translateY(-10px) rotate(2deg)}}
+#s2{display:none}
+.open #s1{display:none}
+.open #s2{display:block;animation:pop .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.card{position:relative;margin-top:22px;background:var(--card);color:var(--ink);border-radius:30px;padding:30px 20px 24px;box-shadow:0 16px 44px #0007,0 0 0 6px #ffffff33;outline:2px dashed #ffc2d1;outline-offset:-11px}
+.bow{position:absolute;left:50%;top:-26px;width:80px;margin-left:-40px}
+.pill{display:inline-block;background:#ffe3ec;color:#e0405f;border-radius:99px;padding:4px 14px;font-size:14px;font-weight:700}
+.card h1{color:var(--red);text-shadow:none;margin-top:10px}
+.scene{width:min(88%,330px);height:auto;margin-top:6px}
+#msg{min-height:170px;font-size:17px;white-space:pre-line;cursor:pointer;margin:10px 0}
+.sign{color:var(--soft);font-size:15px;font-weight:700;min-height:24px}
+.btns{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+button.b{font:inherit;font-weight:700;border:0;border-radius:99px;padding:11px 17px;background:var(--red);color:#fff;cursor:pointer;box-shadow:0 4px 0 #d9405d}
+button.b.g{background:var(--green);box-shadow:0 4px 0 #2e8663}
+button.b.y{background:#f3b72b;color:#5a3a00;box-shadow:0 4px 0 #c18f12}
+button.b:active{transform:translateY(3px);box-shadow:none}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#music{display:none;position:fixed;z-index:5;top:calc(env(safe-area-inset-top,0px) + 58px);right:14px;width:50px;height:50px;border-radius:50%;border:2px solid #ffffff99;cursor:pointer;padding:0;box-shadow:0 4px 14px #0006;
+background:radial-gradient(circle,#ff7f9a 0 20%,#1d1630 21% 30%,#3a2e57 31% 34%,#1d1630 35% 52%,#3a2e57 53% 56%,#1d1630 57%)}
+#music::after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;top:17px;left:50%;margin-left:-2.5px}
+.open #music{display:block}
+#music.on{animation:spin 3.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#tap{display:none;position:fixed;z-index:6;left:14px;top:calc(env(safe-area-inset-top,0px) + 62px);max-width:calc(100vw - 92px);text-align:left;border:0;border-radius:18px;padding:9px 14px;font:inherit;font-size:14px;font-weight:700;line-height:1.35;background:#fff;color:#e0405f;box-shadow:0 8px 24px #0006;cursor:pointer}
+.fl{position:fixed;z-index:4;font-size:26px;pointer-events:none;animation:up 2.2s ease-out forwards}
+@keyframes up{to{transform:translate(var(--x),-70vh) rotate(40deg);opacity:0}}
+.tw{animation:tw 1.4s ease-in-out infinite}.d1{animation-delay:.35s}.d2{animation-delay:.7s}.d3{animation-delay:1.05s}
+@keyframes tw{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){#gift,.tw,.sh,#music.on,#tap,#garland i{animation:none}.fl{display:none}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="moon"></div><div class="sh a"></div><div class="sh b"></div>
+<div class="hill h1"></div><div class="hill h2"></div>
+<div id="garland"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0 6Q12.5 34 25 6T50 6T75 6T100 6" fill="none" stroke="#2b2650" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>
+<audio id="bgm" loop preload="auto" playsinline></audio>
+<button id="music" aria-label="Bật hoặc tắt nhạc"></button>
+<button id="tap"></button>
+
+<main>
+  <section id="s1">
+    <h1>Merry Christmas!</h1>
+    <p id="to" class="hint"></p>
+    <p id="cd" class="hint"></p>
+    <button id="gift" aria-label="Mở hộp quà">
+      <svg viewBox="0 0 200 190" aria-hidden="true">
+        <ellipse cx="100" cy="178" rx="70" ry="8" fill="#0003"/>
+        <rect x="30" y="80" width="140" height="95" rx="16" fill="#ff7f9a"/>
+        <rect x="88" y="80" width="24" height="95" fill="#ffe08a"/>
+        <circle cx="72" cy="122" r="7" fill="#4a2230"/><circle cx="128" cy="122" r="7" fill="#4a2230"/>
+        <circle cx="74" cy="120" r="2.5" fill="#fff"/><circle cx="130" cy="120" r="2.5" fill="#fff"/>
+        <ellipse cx="52" cy="140" rx="10" ry="6" fill="#ff4f73" opacity=".6"/><ellipse cx="148" cy="140" rx="10" ry="6" fill="#ff4f73" opacity=".6"/>
+        <path d="M88 138q12 12 24 0" stroke="#4a2230" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <g id="lid"><rect x="22" y="56" width="156" height="30" rx="12" fill="#ff5d7a"/><rect x="88" y="56" width="24" height="30" fill="#ffd25e"/>
+        <path d="M100 56C70 20 50 40 80 56ZM100 56c30-36 50-16 20 0Z" fill="#ffd25e"/><circle cx="100" cy="56" r="8" fill="#ffc03a"/></g>
+      </svg>
+    </button>
+    <p class="hint">Chạm vào hộp quà để mở nhé 💝<br>Nhớ bật loa để nghe nhạc 🔊</p>
+  </section>
+
+  <section id="s2">
+    <div class="card">
+      <svg class="bow" viewBox="0 0 80 40" aria-hidden="true"><path d="M40 22C30 2 6 4 8 20c2 14 24 6 32 2Z" fill="#ff5d7a"/><path d="M40 22C50 2 74 4 72 20c-2 14-24 6-32 2Z" fill="#ff5d7a"/><path d="M36 28L26 40M44 28l10 12" stroke="#ff5d7a" stroke-width="6" stroke-linecap="round"/><circle cx="40" cy="22" r="8" fill="#e8405f"/></svg>
+      <span class="pill" id="to2"></span>
+      <svg class="scene" viewBox="0 0 260 190" aria-hidden="true">
+        <ellipse cx="130" cy="178" rx="124" ry="10" fill="#e3edff"/>
+        <rect x="72" y="150" width="16" height="26" rx="4" fill="#9a6a4a"/>
+        <g fill="#3fae82" stroke="#3fae82" stroke-width="8" stroke-linejoin="round">
+          <polygon points="80,26 110,72 50,72"/><polygon points="80,52 122,106 38,106"/><polygon points="80,84 134,146 26,146"/>
+        </g>
+        <polygon class="tw" points="80,2 84,13 96,13 86,20 90,31 80,24 70,31 74,20 64,13 76,13" fill="#ffd25e"/>
+        <circle cx="70" cy="110" r="3.2" fill="#4a2230"/><circle cx="90" cy="110" r="3.2" fill="#4a2230"/>
+        <path d="M73 118q7 6 14 0" stroke="#4a2230" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="62" cy="117" rx="5" ry="3" fill="#ffb3c4"/><ellipse cx="98" cy="117" rx="5" ry="3" fill="#ffb3c4"/>
+        <circle class="tw" cx="68" cy="62" r="4" fill="#ff5d7a"/><circle class="tw d1" cx="92" cy="68" r="4" fill="#ffd25e"/>
+        <circle class="tw d2" cx="56" cy="92" r="4" fill="#7fd0ff"/><circle class="tw d3" cx="106" cy="94" r="4" fill="#ff5d7a"/>
+        <circle class="tw d1" cx="42" cy="132" r="4" fill="#ffd25e"/><circle class="tw d2" cx="122" cy="132" r="4" fill="#7fd0ff"/>
+        <circle class="tw" cx="82" cy="136" r="4" fill="#ff5d7a"/><circle class="tw d3" cx="62" cy="136" r="3.5" fill="#fff"/>
+        <rect x="40" y="154" width="24" height="22" rx="4" fill="#ff7f9a"/><rect x="49" y="154" width="6" height="22" fill="#ffe08a"/>
+        <rect x="100" y="159" width="20" height="17" rx="4" fill="#7fb8ff"/><rect x="107" y="159" width="6" height="17" fill="#fff"/>
+        <g transform="translate(150,66) scale(.6)">
+          <circle cx="80" cy="140" r="46" fill="#fff" stroke="#cfe3f5" stroke-width="3"/>
+          <circle cx="80" cy="76" r="33" fill="#fff" stroke="#cfe3f5" stroke-width="3"/>
+          <path d="M44 62Q80 -4 116 62Z" fill="#ff5d7a"/><rect x="40" y="58" width="80" height="14" rx="7" fill="#fff"/><circle cx="80" cy="14" r="9" fill="#fff"/>
+          <circle cx="68" cy="82" r="4" fill="#4a2230"/><circle cx="92" cy="82" r="4" fill="#4a2230"/>
+          <ellipse cx="58" cy="92" rx="6" ry="4" fill="#ffb3c4"/><ellipse cx="102" cy="92" rx="6" ry="4" fill="#ffb3c4"/>
+          <path d="M80 86l22 6-22 3z" fill="#ff9248"/><path d="M66 99q14 8 28 0" stroke="#4a2230" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M52 106q28 16 56 0l-4 14q-24 12-48 0z" fill="#3fae82"/>
+          <circle cx="80" cy="132" r="4" fill="#4a2230"/><circle cx="80" cy="150" r="4" fill="#4a2230"/><circle cx="80" cy="168" r="4" fill="#4a2230"/>
+          <path d="M36 130l-24-18M124 130l24-18" stroke="#8a5a3c" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <h1>Giáng sinh vui vẻ!</h1>
+      <p id="msg"></p>
+      <p class="sign" id="sign"></p>
+    </div>
+    <div class="btns">
+      <button class="b y" id="wish">Thả ước nguyện ⭐</button>
+      <button class="b g" id="more">Thêm tuyết ❄️</button>
+      <button class="b" id="again">Mở lại 🎁</button>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  /* ===== CHỈNH Ở ĐÂY ===== */
+  var CONFIG={
+    to:'bạn thân yêu',                       // tên người nhận (hoặc thêm #Tên vào cuối link)
+    from:'Người bạn luôn nhớ đến bạn',       // tên bạn
+    music:'nhac.mp3',                        // tên file nhạc (để cùng thư mục với index.html)
+    lines:[
+      'Giáng sinh này, chúc {to} luôn ấm áp, thật nhiều niềm vui và được ăn thật nhiều đồ ngon 🍪',
+      'Cảm ơn bạn vì đã luôn ở bên cạnh mình, cùng mình cười và cùng mình vượt qua những ngày khó khăn 🫶',
+      'Mong năm mới của bạn thật nhẹ nhàng, nhiều may mắn và mọi điều ước đều thành thật ✨'
+    ]
+  };
+  /* ======================= */
+  var B=document.body,$=function(i){return document.getElementById(i)};
+  var name=CONFIG.to;
+  try{var h=decodeURIComponent(location.hash.slice(1)).replace(/[-_+]/g,' ').trim();if(h)name=h.slice(0,30)}catch(e){}
+  $('to').textContent='Có một món quà n
